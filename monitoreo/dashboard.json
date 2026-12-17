@@ -1,0 +1,24 @@
+{
+  "displayName": "Panel - Sistema de Inventarios (Grupo 2)",
+  "mosaicLayout": {
+    "columns": 12,
+    "tiles": [
+      {"width": 6, "height": 4, "widget": {"title": "Uso de CPU por VM",
+        "xyChart": {"dataSets": [{"plotType": "LINE", "timeSeriesQuery": {"timeSeriesFilter": {
+          "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\" AND metric.labels.instance_name=monitoring.regex.full_match(\"vm-(web|db)\")",
+          "aggregation": {"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_MEAN"}}}}]}}},
+      {"xPos": 6, "width": 6, "height": 4, "widget": {"title": "Memoria usada (%) - Ops Agent",
+        "xyChart": {"dataSets": [{"plotType": "LINE", "timeSeriesQuery": {"timeSeriesFilter": {
+          "filter": "resource.type=\"gce_instance\" AND metric.type=\"agent.googleapis.com/memory/percent_used\" AND metric.labels.state=\"used\"",
+          "aggregation": {"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_MEAN"}}}}]}}},
+      {"yPos": 4, "width": 6, "height": 4, "widget": {"title": "Trafico de red recibido (bytes)",
+        "xyChart": {"dataSets": [{"plotType": "LINE", "timeSeriesQuery": {"timeSeriesFilter": {
+          "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/network/received_bytes_count\"",
+          "aggregation": {"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_RATE"}}}}]}}},
+      {"xPos": 6, "yPos": 4, "width": 6, "height": 4, "widget": {"title": "Latencia del uptime check (ms)",
+        "xyChart": {"dataSets": [{"plotType": "LINE", "timeSeriesQuery": {"timeSeriesFilter": {
+          "filter": "resource.type=\"uptime_url\" AND metric.type=\"monitoring.googleapis.com/uptime_check/request_latency\"",
+          "aggregation": {"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_MEAN"}}}}]}}}
+    ]
+  }
+}
